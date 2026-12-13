@@ -1,5 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><title>bridge</title><body>bridge<script>
-(async()=>{const names=['01-today.png','02-hero.png','03-habits.png','04-profile.png'];const files=[];
-for(const n of names){const b=await (await fetch(n,{cache:'no-store'})).arrayBuffer();files.push({name:n,buf:b});}
-const t=window.opener||window.parent;t.postMessage({tinywinsShots:files},'https://appstoreconnect.apple.com');document.body.textContent='sent '+files.length;})();
-</script>
