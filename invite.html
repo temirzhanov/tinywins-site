@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tiny Wins — приглашение</title>
+<style>body{font:17px/1.5 -apple-system,system-ui,sans-serif;max-width:520px;margin:0 auto;padding:32px 20px;color:#1e1914;background:#f7f3ec}
+h1{font-size:26px;margin:0 0 8px}p{margin:8px 0;color:#5c5249}
+.btn{display:block;text-align:center;padding:14px 16px;border-radius:14px;font-weight:600;text-decoration:none;margin:12px 0;border:0;width:100%;font-size:17px;cursor:pointer}
+.primary{background:#ee6a1c;color:#1e1310}.secondary{background:#efe8dd;color:#1e1914}
+ol{padding-left:20px;color:#5c5249}.hidden{display:none}</style></head>
+<body>
+<h1>Тебя позвали в Tiny Wins</h1>
+<p>Общие дела и огоньки каждого: семья, пара, соседи или друзья. Приглашение одноразовое и действует сутки.</p>
+<div id="ok">
+  <a id="open" class="btn primary" href="#">Открыть в приложении</a>
+  <a class="btn secondary" href="https://apps.apple.com/app/id6846779324">Скачать в App Store</a>
+  <p>Если приложения ещё нет:</p>
+  <ol>
+    <li>Установи Tiny Wins и войди.</li>
+    <li>Вернись на эту страницу и нажми «Открыть в приложении».</li>
+    <li>Или скопируй приглашение и вставь его во «Вместе» → «У меня есть код».</li>
+  </ol>
+  <button id="copy" class="btn secondary" type="button">Скопировать приглашение</button>
+</div>
+<p id="bad" class="hidden">В ссылке нет приглашения. Попроси прислать новое.</p>
+<script>
+  // Токен в #t=…, чтобы он не попадал в журналы сервера
+  var t = new URLSearchParams(location.hash.slice(1)).get('t') || '';
+  if (!/^[A-Za-z0-9_-]{20,64}$/.test(t)) {
+    document.getElementById('ok').className = 'hidden';
+    document.getElementById('bad').className = '';
+  } else {
+    document.getElementById('open').href = 'com.temirzhanov.semeyniymir://invite/' + t;
+    document.getElementById('copy').onclick = function () {
+      var b = this;
+      navigator.clipboard.writeText(t).then(function () { b.textContent = 'Скопировано'; });
+    };
+  }
+</script>
+</body></html>
