@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tiny Wins — челлендж</title>
+<style>body{font:17px/1.5 -apple-system,system-ui,sans-serif;max-width:520px;margin:0 auto;padding:32px 20px;color:#1e1914;background:#f7f3ec}
+h1{font-size:26px;margin:0 0 8px}p{margin:8px 0;color:#5c5249}
+.btn{display:block;text-align:center;padding:14px 16px;border-radius:14px;font-weight:600;text-decoration:none;margin:12px 0;border:0;width:100%;font-size:17px;cursor:pointer}
+.primary{background:#ee6a1c;color:#1e1310}.secondary{background:#efe8dd;color:#1e1914}
+ol{padding-left:20px;color:#5c5249}.hidden{display:none}</style></head>
+<body>
+<h1>Тебя зовут в челлендж</h1>
+<p>Одни правила на всех, у каждого свои отметки и общий рейтинг. Правила увидишь в приложении до того, как согласишься.</p>
+<div id="ok">
+  <a id="open" class="btn primary" href="#">Открыть в приложении</a>
+  <a class="btn secondary" href="https://apps.apple.com/app/id6846779324">Скачать в App Store</a>
+  <p>Если приложения ещё нет:</p>
+  <ol>
+    <li>Установи Tiny Wins и войди. Можно без регистрации.</li>
+    <li>Вернись на эту страницу и нажми «Открыть в приложении».</li>
+  </ol>
+  <p>Приложение уже есть, но челлендж не открылся? Обнови Tiny Wins в App Store.</p>
+</div>
+<p id="bad" class="hidden">В ссылке ошибка. Попроси прислать новую.</p>
+<script>
+  // Токен в #t=…, чтобы он не попадал в журналы сервера
+  var t = new URLSearchParams(location.hash.slice(1)).get('t') || '';
+  if (!/^[A-Za-z0-9_-]{20,64}$/.test(t)) {
+    document.getElementById('ok').className = 'hidden';
+    document.getElementById('bad').className = '';
+  } else {
+    document.getElementById('open').href = 'com.temirzhanov.semeyniymir://challenge/' + t;
+  }
+</script>
+</body></html>
